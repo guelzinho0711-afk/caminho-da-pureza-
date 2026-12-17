@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172d35">
+<meta name="description" content="Uma jornada de fé, liberdade e santidade. Com Jesus, um dia de cada vez.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Caminho da Pureza</title>
+<style>
+:root{--navy:#172d35;--panel:#29434a;--gold:#f0d9a3;--cream:#f7f1e5;--muted:#c9d2cf;--red:#a94c4c}
+*{box-sizing:border-box}body{margin:0;background:#101f25;color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 14px;text-align:center;background:linear-gradient(145deg,#172d35,#29434a);border-bottom:1px solid #52636a}
+.brand{font-size:12px;letter-spacing:2px;color:var(--gold);font-weight:700}.cross{font-size:27px;color:var(--gold)}h1{font-family:Georgia,serif;color:var(--gold);font-size:25px;margin:7px 0 4px}.sub{font-size:12px;color:var(--muted)}
+main{max-width:680px;margin:auto;padding:16px 14px 100px}.card{background:var(--panel);border:1px solid #50636a;border-radius:17px;padding:17px;margin:12px 0;box-shadow:0 5px 18px #0002}
+h2{font: bold 20px Georgia,serif;color:var(--gold);margin:4px 0 12px}h3{font-size:16px;color:var(--gold);margin:8px 0}p{line-height:1.5;margin:8px 0;color:#f3eee4}.small{font-size:12px;color:var(--muted)}
+.counter{text-align:center;padding:20px 10px}.number{font-size:58px;font-weight:750;letter-spacing:-2px;color:white;line-height:1.1}.gold{color:var(--gold)}.quote{font:italic 18px Georgia,serif;text-align:center;line-height:1.5;color:var(--gold)}
+button{border:0;border-radius:12px;padding:13px 15px;font-size:14px;font-weight:700;cursor:pointer;background:var(--gold);color:#1b3036}
+button.secondary{background:#405a61;color:white;border:1px solid #71848a}button.danger{background:#713e43;color:white;border:1px solid #c47c7c}button.full{width:100%;margin:5px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#13262d;border-top:1px solid #50636a;display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:#d6d9d5;padding:8px 5px;font-size:11px;flex:1}nav button.active{color:var(--gold);background:#29434a}
+.tab{display:none}.tab.active{display:block}.item{border-top:1px solid #50636a;padding:12px 0}.item:first-of-type{border-top:0}.item p{font-size:14px}.row{display:flex;gap:8px;align-items:center;justify-content:space-between}.pill{font-size:11px;color:#1b3036;background:var(--gold);padding:4px 8px;border-radius:20px}
+input[type=checkbox]{accent-color:#e8c77b;width:18px;height:18px}label.task{display:flex;align-items:center;gap:9px;padding:9px 0}
+.hidden{display:none!important}.notice{border-left:3px solid var(--gold);padding:9px 12px;background:#203941;border-radius:5px;font-size:13px;line-height:1.5}
+a{color:var(--gold)}footer{text-align:center;color:#aebbb7;font-size:11px;padding:10px}
+</style>
+</head>
+<body>
+<header><div class="cross">✝</div><div class="brand">CAMINHO DA PUREZA</div><h1>Uma jornada de fé, liberdade e santidade.</h1><div class="sub">Com Jesus, um dia de cada vez.</div></header>
+<main>
+<section id="inicio" class="tab active">
+ <div class="card counter"><div class="gold">MINHA CAMINHADA</div><div class="number" id="days">0</div><div id="daylabel">dias de compromisso com a castidade</div><p class="small" id="since"></p></div>
+ <div class="card"><div class="quote">“Não tenha medo de recomeçar. Deus caminha com você.”</div><p class="small" style="text-align:center">Caminho da Pureza ✝</p></div>
+ <button class="full" onclick="show('sos')">♡ ESTOU EM TENTAÇÃO — SOS</button>
+ <button class="full danger" onclick="confirmFall()">PEQUEI</button>
+ <div class="notice">O contador é atualizado automaticamente usando a data e hora salvas no celular. Uma queda não tira sua dignidade. Recomeçar também faz parte da caminhada.</div>
+</section>
+<section id="sos" class="tab">
+ <div class="card"><h2>Você não está sozinho.</h2><p>Respire. A tentação não precisa determinar sua escolha.</p>
+ <h3>Faça agora:</h3><ol><li>Feche o conteúdo que está provocando a tentação.</li><li>Afaste o celular por alguns minutos.</li><li>Vá para um ambiente tranquilo e, se possível, perto de outras pessoas.</li><li>Respire lentamente e faça o sinal da cruz.</li><li>Reze uma Ave-Maria.</li><li>Se precisar, procure alguém de confiança.</li></ol>
+ <div class="notice">Jesus, fica comigo nesta hora. Fortalece minha vontade, acalma meu coração e ajuda-me a escolher o bem. Amém.</div></div>
+ <button class="full secondary" onclick="show('inicio')">Voltar ao início</button>
+</section>
+<section id="biblioteca" class="tab">
+ <div class="card"><h2>Biblioteca espiritual</h2><p>Escolha uma área para rezar e meditar.</p>
+ <div class="row" style="flex-wrap:wrap"><button class="secondary" onclick="library('Orações')">Orações</button><button class="secondary" onclick="library('Salmos')">Salmos</button><button class="secondary" onclick="library('Evangelhos')">Evangelhos</button><button class="secondary" onclick="library('Santos')">Santos</button><button class="secondary" onclick="library('Catecismo')">Catecismo</button></div>
+ <h3 id="libtitle">Orações</h3><div id="libitems"></div></div>
+</section>
+<section id="motivacao" class="tab">
+ <div class="card"><h2>Motivação e pequenas metas</h2><p>Escolha pequenas atitudes para hoje. Não precisa fazer tudo perfeitamente.</p>
+ <label class="task"><input type="checkbox" data-task="0"> Reservei um momento para rezar.</label>
+ <label class="task"><input type="checkbox" data-task="1"> Li uma passagem bíblica.</label>
+ <label class="task"><input type="checkbox" data-task="2"> Evitei conteúdos que me fazem mal.</label>
+ <label class="task"><input type="checkbox" data-task="3"> Fiz uma atividade saudável.</label>
+ <label class="task"><input type="checkbox" data-task="4"> Procurei ajuda quando precisei.</label>
+ <button class="secondary full" onclick="resetTasks()">Limpar metas de hoje</button></div>
+ <div class="card"><h2>Palavra para guardar</h2><div class="quote">“Basta-te a minha graça.”</div><p class="small" style="text-align:center">2 Coríntios 12,9</p></div>
+</section>
+<section id="favoritos" class="tab"><div class="card"><h2>Meus favoritos</h2><div id="favitems"><p class="small">Toque no coração de uma oração ou leitura para guardá-la aqui.</p></div></div></section>
+<section id="progresso" class="tab"><div class="card"><h2>Minha caminhada</h2><p id="progress"></p><p class="small">O contador registra o tempo desde o último recomeço. Ele não mede seu valor, sua fé ou o amor de Deus por você.</p><button class="secondary full" onclick="exportData()">Exportar meus dados</button><button class="secondary full" onclick="show('inicio')">Voltar ao início</button></div></section>
+<footer>Se a pornografia ou os impulsos parecem difíceis de controlar, buscar apoio de um adulto de confiança, profissional de saúde mental ou orientador espiritual é um gesto de coragem.</footer>
+</main>
+<nav>
+<button class="active" data-tab="inicio" onclick="show('inicio')">⌂<br>Início</button>
+<button data-tab="sos" onclick="show('sos')">♡<br>SOS</button>
+<button data-tab="biblioteca" onclick="show('biblioteca')">▤<br>Biblioteca</button>
+<button data-tab="motivacao" onclick="show('motivacao')">✧<br>Hoje</button>
+<button data-tab="favoritos" onclick="show('favoritos')">♡<br>Favoritos</button>
+<button data-tab="progresso" onclick="show('progresso')">◷<br>Progresso</button>
+</nav>
+<script>
+const KEY='caminhoPureza_v1';
+const content={
+'Orações':[
+['Oração pela castidade','Senhor Jesus, purifica meu coração, fortalece minha vontade e ensina-me a viver a pureza. Que meus pensamentos, palavras e atitudes sejam guiados pelo Teu amor. Amém.'],
+['Oração a São José','São José, guardião fiel da Sagrada Família, ensina-me a viver com pureza, humildade e fidelidade. Protege meus pensamentos e minhas atitudes. Amém.'],
+['Oração nos momentos de tentação','Senhor Jesus, neste momento preciso da Tua ajuda. Acalma meu coração, fortalece minha vontade e conduz-me pelo caminho do bem. Amém.'],
+['Oração de recomeço','Meu Deus, reconheço minhas fraquezas e confio na Tua misericórdia. Dá-me forças para levantar, aprender com meus erros e continuar buscando a santidade. Amém.'],
+['Consagração a Nossa Senhora','Ó Maria, minha Mãe, entrego-te meus pensamentos, meu corpo e meu coração. Ensina-me a amar com pureza e a permanecer fiel a Jesus. Amém.'],
+['Oração ao Espírito Santo','Vinde, Espírito Santo, iluminai minha mente, purificai meu coração e fortalecei minha vontade. Dai-me sabedoria para escolher o bem. Amém.'],
+['Oração antes de dormir','Senhor, agradeço por mais um dia. Perdoa minhas faltas, guarda meu coração durante esta noite e prepara-me para viver amanhã mais perto de Ti. Amém.'],
+['Oração a São Miguel','São Miguel Arcanjo, defendei-nos no combate, sede nosso refúgio contra as maldades e ciladas do demônio. Amém.']],
+'Salmos':[
+['Salmo 51 — Misericórdia','Criai em mim, ó Deus, um coração puro e renovai em mim um espírito firme.'],
+['Salmo 23 — O Senhor é meu pastor','O Senhor é meu pastor, nada me faltará. Ele me conduz e me fortalece.'],
+['Salmo 91 — Proteção divina','Aquele que habita sob a proteção do Altíssimo encontra abrigo no Senhor.'],
+['Salmo 119,9-11 — Caminho puro','Como um jovem conservará puro o seu caminho? Observando a tua palavra.'],
+['Salmo 34 — Deus está perto','O Senhor está perto dos corações atribulados e salva os espíritos abatidos.']],
+'Evangelhos':[
+['Mateus 5,8 — Pureza de coração','Bem-aventurados os puros de coração, porque verão a Deus.'],
+['João 8,36 — Liberdade','Se, portanto, o Filho vos libertar, sereis verdadeiramente livres.'],
+['Lucas 15,11-32 — Filho pródigo','A parábola do filho pródigo recorda que Deus recebe com misericórdia quem retorna a Ele.'],
+['Mateus 11,28 — Descanso em Jesus','Vinde a mim, todos os que estais cansados e sobrecarregados, e eu vos aliviarei.'],
+['João 15,5 — Permanecer em Cristo','Quem permanece em mim e eu nele, esse dá muito fruto.'],
+['1 Coríntios 10,13 — Resistir à tentação','Deus é fiel e não permitirá que sejais tentados além das vossas forças; com a tentação, dará também o meio de sair dela.'],
+['Filipenses 4,8 — Bons pensamentos','Tudo o que é verdadeiro, nobre, justo, puro e digno de louvor, seja objeto dos vossos pensamentos.'],
+['Romanos 12,2 — Renovação','Transformai-vos pela renovação da vossa mente, para discernir a vontade de Deus.']],
+'Santos':[
+['Santo Agostinho','A tradição agostiniana recorda a inquietude do coração humano enquanto não repousa em Deus. (Confissões, I, 1)'],
+['São Francisco de Sales','A paciência com nossas próprias imperfeições é importante na caminhada espiritual.'],
+['Santa Teresinha do Menino Jesus','A confiança e o amor a Deus nos ajudam a caminhar mesmo em nossas fraquezas.'],
+['São José','Seu exemplo de silêncio, fidelidade e pureza inspira uma vida entregue a Deus.'],
+['São Miguel Arcanjo','Seu exemplo recorda a fidelidade a Deus e a luta contra o mal.']],
+'Catecismo':[
+['CIC 2337 — Castidade','A castidade significa a integração da sexualidade na pessoa e a unidade interior do ser humano.'],
+['CIC 2340 — Autodomínio','A castidade exige aprendizagem do domínio de si, que é uma pedagogia da liberdade humana.'],
+['CIC 2345 — Caminho de santidade','A castidade é uma virtude moral e também um dom de Deus, uma graça e um fruto do Espírito.'],
+['CIC 2354 — Pornografia','A Igreja ensina que a pornografia fere a dignidade das pessoas e a castidade.'],
+['CIC 2846 — Tentação','Pedimos a Deus que nos ajude a discernir e resistir às tentações.']]
+};
+let data=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{start:Date.now(),favorites:[]}}catch(e){return{start:Date.now(),favorites:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function update(){let elapsed=Math.max(0,Date.now()-data.start),d=Math.floor(elapsed/86400000);document.getElementById('days').textContent=d;document.getElementById('daylabel').textContent=d===1?'dia de compromisso com a castidade':'dias de compromisso com a castidade';document.getElementById('since').textContent='Caminhada iniciada em '+new Date(data.start).toLocaleString('pt-BR');document.getElementById('progress').textContent='Você está há '+d+' '+(d===1?'dia':'dias')+' nesta caminhada.'}
+function show(id){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='favoritos')renderFav();update()}
+function confirmFall(){if(confirm('Deseja registrar uma queda e reiniciar o contador? Você continua tendo dignidade e merece acolhimento.')){data.start=Date.now();save();update();alert('Um novo começo! A misericórdia de Deus é maior que a tua queda. Não desista de buscar a santidade.');}}
+function library(cat){document.getElementById('libtitle').textContent=cat;let list=content[cat];document.getElementById('libitems').innerHTML=list.map((x,i)=>{let id=cat+'|'+i,liked=data.favorites.includes(id);return `<div class="item"><div class="row"><h3>${esc(x[0])}</h3><button class="secondary" onclick="favorite('${cat}',${i})">${liked?'♥':'♡'}</button></div><p>${esc(x[1])}</p></div>`}).join('')}
+function favorite(cat,i){let id=cat+'|'+i;data.favorites=data.favorites.includes(id)?data.favorites.filter(x=>x!==id):[...data.favorites,id];save();library(cat)}
+function renderFav(){let el=document.getElementById('favitems');if(!data.favorites.length){el.innerHTML='<p class="small">Toque no coração de uma oração ou leitura para guardá-la aqui.</p>';return}el.innerHTML=data.favorites.map(id=>{let [cat,n]=id.split('|'),x=content[cat][+n];return `<div class="item"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p><button class="secondary" onclick="favorite('${cat}',${n})">Remover</button></div>`}).join('')}
+function resetTasks(){document.querySelectorAll('[data-task]').forEach(x=>x.checked=false)}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='minha-caminhada-caminho-da-pureza.json';a.click();URL.revokeObjectURL(a.href)}
+library('Orações');update();setInterval(update,30000);
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+}
+</script>
+</body></html>
